@@ -5,22 +5,23 @@
 
 'use client';
 
-import { useForm } from 'react-hook-form';
+import { useForm, FormProvider } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { profileSchema, type ProfileFormData } from '@/lib/schemas/profile.schema';
 import { useProfileEdit } from '@/lib/hooks/useProfileEdit';
 import { extractErrorMessage, extractFieldErrors } from '@/lib/api/client';
 import { useEffect, useState } from 'react';
+import LoadingSpinner from '@/components/ui/LoadingSpinner';
+import Alert from '@/components/ui/Alert';
+import SubmitButton from '@/components/ui/SubmitButton';
+import ContactSection from './ContactSection';
+import AddressSection from './AddressSection';
+import { applyFieldErrors } from '@/lib/utils/form-errors';
 
 /**
  * プロフィール編集フォームコンポーネント
  * 
- * 機能:
- * - React Hook FormとZodによるバリデーション
- * - リアルタイムバリデーションフィードバック
- * - 送信中のローディング状態
- * - エラーハンドリングと表示
- * - アクセシビリティ対応（WCAG 2.1 Level AA）
+ * React Hook FormとZodによるバリデーション、アクセシビリティ対応（WCAG 2.1 Level AA）
  * 
  * @returns プロフィール編集フォームコンポーネント
  */
@@ -29,13 +30,7 @@ export default function ProfileEditForm() {
   const [submitError, setSubmitError] = useState<string>('');
   const [submitSuccess, setSubmitSuccess] = useState<boolean>(false);
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-    reset,
-    setError,
-  } = useForm<ProfileFormData>({
+  const methods = useForm<ProfileFormData>({
     resolver: zodResolver(profileSchema),
     defaultValues: {
       name: '',
@@ -47,6 +42,8 @@ export default function ProfileEditForm() {
       building: '',
     },
   });
+
+  const { handleSubmit, reset, setError } = methods;
 
   useEffect(() => {
     if (profile) {
@@ -66,22 +63,13 @@ export default function ProfileEditForm() {
     try {
       setSubmitError('');
       setSubmitSuccess(false);
-      
       await updateProfileAsync(data);
-      
       setSubmitSuccess(true);
       setTimeout(() => setSubmitSuccess(false), 3000);
     } catch (error) {
       const errorMessage = extractErrorMessage(error);
       const fieldErrors = extractFieldErrors(error);
-
-      Object.entries(fieldErrors).forEach(([field, message]) => {
-        setError(field as keyof ProfileFormData, {
-          type: 'manual',
-          message,
-        });
-      });
-
+      applyFieldErrors(setError, fieldErrors);
       if (Object.keys(fieldErrors).length === 0) {
         setSubmitError(errorMessage);
       }
@@ -89,204 +77,24 @@ export default function ProfileEditForm() {
   };
 
   if (isLoadingProfile) {
-    return (
-      <div className="flex justify-center items-center min-h-screen" role="status" aria-live="polite">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-gray-900"></div>
-        <span className="sr-only">Loading profile...</span>
-      </div>
-    );
+    return <LoadingSpinner />;
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="max-w-2xl mx-auto p-6 space-y-6" noValidate>
-      <h1 className="text-3xl font-bold mb-6">プロフィール編集</h1>
+    <FormProvider {...methods}>
+      <form onSubmit={handleSubmit(onSubmit)} className="max-w-2xl mx-auto p-6 space-y-6" noValidate>
+        <h1 className="text-3xl font-bold mb-6">プロフィール編集</h1>
 
-      {submitSuccess && (
-        <div
-          className="bg-green-50 border border-green-200 text-green-800 px-4 py-3 rounded"
-          role="alert"
-          aria-live="polite"
-        >
-          プロフィールが正常に更新されました
+        {submitSuccess && <Alert type="success" message="プロフィールが正常に更新されました" />}
+        {submitError && <Alert type="error" message={submitError} />}
+
+        <ContactSection />
+        <AddressSection />
+
+        <div className="flex justify-end space-x-4">
+          <SubmitButton isLoading={isUpdating}>更新</SubmitButton>
         </div>
-      )}
-
-      {submitError && (
-        <div
-          className="bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded"
-          role="alert"
-          aria-live="assertive"
-        >
-          {submitError}
-        </div>
-      )}
-
-      <div>
-        <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
-          氏名 <span className="text-red-500" aria-label="required">*</span>
-        </label>
-        <input
-          id="name"
-          type="text"
-          {...register('name')}
-          className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
-            errors.name ? 'border-red-500' : 'border-gray-300'
-          }`}
-          aria-required="true"
-          aria-invalid={errors.name ? 'true' : 'false'}
-          aria-describedby={errors.name ? 'name-error' : undefined}
-        />
-        {errors.name && (
-          <p id="name-error" className="mt-1 text-sm text-red-600" role="alert">
-            {errors.name.message}
-          </p>
-        )}
-      </div>
-
-      <div>
-        <label htmlFor="phoneNumber" className="block text-sm font-medium text-gray-700 mb-1">
-          電話番号
-        </label>
-        <input
-          id="phoneNumber"
-          type="tel"
-          {...register('phoneNumber')}
-          className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
-            errors.phoneNumber ? 'border-red-500' : 'border-gray-300'
-          }`}
-          aria-invalid={errors.phoneNumber ? 'true' : 'false'}
-          aria-describedby={errors.phoneNumber ? 'phoneNumber-error' : undefined}
-        />
-        {errors.phoneNumber && (
-          <p id="phoneNumber-error" className="mt-1 text-sm text-red-600" role="alert">
-            {errors.phoneNumber.message}
-          </p>
-        )}
-      </div>
-
-      <div>
-        <label htmlFor="postalCode" className="block text-sm font-medium text-gray-700 mb-1">
-          郵便番号
-        </label>
-        <input
-          id="postalCode"
-          type="text"
-          {...register('postalCode')}
-          placeholder="123-4567"
-          className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
-            errors.postalCode ? 'border-red-500' : 'border-gray-300'
-          }`}
-          aria-invalid={errors.postalCode ? 'true' : 'false'}
-          aria-describedby={errors.postalCode ? 'postalCode-error' : undefined}
-        />
-        {errors.postalCode && (
-          <p id="postalCode-error" className="mt-1 text-sm text-red-600" role="alert">
-            {errors.postalCode.message}
-          </p>
-        )}
-      </div>
-
-      <div>
-        <label htmlFor="prefecture" className="block text-sm font-medium text-gray-700 mb-1">
-          都道府県
-        </label>
-        <input
-          id="prefecture"
-          type="text"
-          {...register('prefecture')}
-          className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
-            errors.prefecture ? 'border-red-500' : 'border-gray-300'
-          }`}
-          aria-invalid={errors.prefecture ? 'true' : 'false'}
-          aria-describedby={errors.prefecture ? 'prefecture-error' : undefined}
-        />
-        {errors.prefecture && (
-          <p id="prefecture-error" className="mt-1 text-sm text-red-600" role="alert">
-            {errors.prefecture.message}
-          </p>
-        )}
-      </div>
-
-      <div>
-        <label htmlFor="city" className="block text-sm font-medium text-gray-700 mb-1">
-          市区町村
-        </label>
-        <input
-          id="city"
-          type="text"
-          {...register('city')}
-          className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
-            errors.city ? 'border-red-500' : 'border-gray-300'
-          }`}
-          aria-invalid={errors.city ? 'true' : 'false'}
-          aria-describedby={errors.city ? 'city-error' : undefined}
-        />
-        {errors.city && (
-          <p id="city-error" className="mt-1 text-sm text-red-600" role="alert">
-            {errors.city.message}
-          </p>
-        )}
-      </div>
-
-      <div>
-        <label htmlFor="streetAddress" className="block text-sm font-medium text-gray-700 mb-1">
-          番地
-        </label>
-        <input
-          id="streetAddress"
-          type="text"
-          {...register('streetAddress')}
-          className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
-            errors.streetAddress ? 'border-red-500' : 'border-gray-300'
-          }`}
-          aria-invalid={errors.streetAddress ? 'true' : 'false'}
-          aria-describedby={errors.streetAddress ? 'streetAddress-error' : undefined}
-        />
-        {errors.streetAddress && (
-          <p id="streetAddress-error" className="mt-1 text-sm text-red-600" role="alert">
-            {errors.streetAddress.message}
-          </p>
-        )}
-      </div>
-
-      <div>
-        <label htmlFor="building" className="block text-sm font-medium text-gray-700 mb-1">
-          建物名・部屋番号
-        </label>
-        <input
-          id="building"
-          type="text"
-          {...register('building')}
-          className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
-            errors.building ? 'border-red-500' : 'border-gray-300'
-          }`}
-          aria-invalid={errors.building ? 'true' : 'false'}
-          aria-describedby={errors.building ? 'building-error' : undefined}
-        />
-        {errors.building && (
-          <p id="building-error" className="mt-1 text-sm text-red-600" role="alert">
-            {errors.building.message}
-          </p>
-        )}
-      </div>
-
-      <div className="flex justify-end space-x-4">
-        <button
-          type="submit"
-          disabled={isUpdating}
-          className="px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed"
-          aria-busy={isUpdating}
-        >
-          {isUpdating ? (
-            <>
-              <span className="inline-block animate-spin mr-2">⏳</span>
-              更新中...
-            </>
-          ) : (
-            '更新'
-          )}
-        </button>
-      </div>
-    </form>
+      </form>
+    </FormProvider>
   );
 }
