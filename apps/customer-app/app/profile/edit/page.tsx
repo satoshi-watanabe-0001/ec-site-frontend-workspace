@@ -1,5 +1,5 @@
 /**
- * @fileoverview Profile edit page
+ * @fileoverview プロフィール編集ページ
  * @module app/profile/edit/page
  */
 
@@ -7,28 +7,26 @@ import Link from 'next/link';
 import ProfileEditForm from '@/components/profile/ProfileEditForm';
 
 /**
- * Profile edit page component
+ * プロフィール編集ページコンポーネント
  * 
- * EC-16: Member Profile Edit Screen
+ * EC-16: 会員プロフィール編集画面
  * 
- * Provides a page for users to edit their profile information including:
- * - Name
- * - Phone number
- * - Address (postal code, prefecture, city, street, building)
+ * ユーザーが以下の情報を編集できるページを提供:
+ * - 氏名
+ * - 電話番号
+ * - 住所（郵便番号、都道府県、市区町村、番地、建物名）
  * 
- * @returns Profile edit page
+ * @returns プロフィール編集ページ
  */
 export default function ProfileEditPage() {
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* Header */}
       <header className="bg-white shadow">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <h1 className="text-2xl font-bold text-gray-900">ECサイト</h1>
         </div>
       </header>
 
-      {/* Navigation */}
       <nav className="bg-white border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex space-x-8 py-3">
@@ -42,12 +40,10 @@ export default function ProfileEditPage() {
         </div>
       </nav>
 
-      {/* Main Content */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <ProfileEditForm />
       </main>
 
-      {/* Footer */}
       <footer className="bg-white border-t border-gray-200 mt-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <p className="text-center text-gray-500 text-sm">

@@ -1,5 +1,5 @@
 /**
- * @fileoverview Custom hook for profile editing functionality
+ * @fileoverview プロフィール編集機能のカスタムフック
  * @module lib/hooks/useProfileEdit
  */
 
@@ -8,15 +8,15 @@ import { getProfile, updateProfile } from '../api/profile';
 import type { ProfileFormData } from '../schemas/profile.schema';
 
 /**
- * Custom hook for profile editing
+ * プロフィール編集用カスタムフック
  * 
- * Provides:
- * - Profile data fetching with React Query
- * - Profile update mutation
- * - Loading and error states
- * - Automatic cache invalidation
+ * 提供機能:
+ * - React Queryによるプロフィールデータ取得
+ * - プロフィール更新ミューテーション
+ * - ローディングとエラー状態
+ * - 自動キャッシュ無効化
  * 
- * @returns Profile data, mutation function, and states
+ * @returns プロフィールデータ、ミューテーション関数、状態
  */
 export const useProfileEdit = () => {
   const queryClient = useQueryClient();

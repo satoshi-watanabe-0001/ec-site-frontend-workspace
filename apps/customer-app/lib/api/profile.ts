@@ -1,5 +1,5 @@
 /**
- * @fileoverview Profile API service functions
+ * @fileoverview プロフィールAPIサービス関数
  * @module lib/api/profile
  */
 
@@ -7,7 +7,7 @@ import { apiClient } from './client';
 import type { ProfileFormData } from '../schemas/profile.schema';
 
 /**
- * Profile response interface matching backend ProfileResponse
+ * バックエンドのProfileResponseに対応するプロフィールレスポンスインターフェース
  */
 export interface ProfileResponse {
   id: string;
@@ -24,7 +24,7 @@ export interface ProfileResponse {
 }
 
 /**
- * API response wrapper interface
+ * APIレスポンスラッパーインターフェース
  */
 export interface ApiResponse<T> {
   status: string;
@@ -33,12 +33,12 @@ export interface ApiResponse<T> {
 }
 
 /**
- * Get current user's profile
+ * 現在のユーザーのプロフィールを取得
  * 
- * Calls GET /api/v1/profile endpoint
+ * GET /api/v1/profile エンドポイントを呼び出す
  * 
- * @returns Profile response with user data
- * @throws {AxiosError} When profile retrieval fails
+ * @returns ユーザーデータを含むプロフィールレスポンス
+ * @throws {AxiosError} プロフィール取得に失敗した場合
  */
 export const getProfile = async (): Promise<ProfileResponse> => {
   const response = await apiClient.get<ApiResponse<ProfileResponse>>('/api/v1/profile');
@@ -46,13 +46,13 @@ export const getProfile = async (): Promise<ProfileResponse> => {
 };
 
 /**
- * Update current user's profile
+ * 現在のユーザーのプロフィールを更新
  * 
- * Calls PUT /api/v1/profile endpoint
+ * PUT /api/v1/profile エンドポイントを呼び出す
  * 
- * @param data - Profile update request data
- * @returns Updated profile response
- * @throws {AxiosError} When profile update fails
+ * @param data - プロフィール更新リクエストデータ
+ * @returns 更新されたプロフィールレスポンス
+ * @throws {AxiosError} プロフィール更新に失敗した場合
  */
 export const updateProfile = async (data: ProfileFormData): Promise<ProfileResponse> => {
   const response = await apiClient.put<ApiResponse<ProfileResponse>>('/api/v1/profile', data);

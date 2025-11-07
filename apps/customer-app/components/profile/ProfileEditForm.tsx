@@ -1,5 +1,5 @@
 /**
- * @fileoverview Profile edit form component
+ * @fileoverview プロフィール編集フォームコンポーネント
  * @module components/profile/ProfileEditForm
  */
 
@@ -13,16 +13,16 @@ import { extractErrorMessage, extractFieldErrors } from '@/lib/api/client';
 import { useEffect, useState } from 'react';
 
 /**
- * Profile edit form component
+ * プロフィール編集フォームコンポーネント
  * 
- * Features:
- * - React Hook Form with Zod validation
- * - Real-time validation feedback
- * - Loading states during submission
- * - Error handling and display
- * - Accessibility (WCAG 2.1 Level AA)
+ * 機能:
+ * - React Hook FormとZodによるバリデーション
+ * - リアルタイムバリデーションフィードバック
+ * - 送信中のローディング状態
+ * - エラーハンドリングと表示
+ * - アクセシビリティ対応（WCAG 2.1 Level AA）
  * 
- * @returns Profile edit form component
+ * @returns プロフィール編集フォームコンポーネント
  */
 export default function ProfileEditForm() {
   const { profile, isLoadingProfile, updateProfileAsync, isUpdating } = useProfileEdit();
@@ -101,7 +101,6 @@ export default function ProfileEditForm() {
     <form onSubmit={handleSubmit(onSubmit)} className="max-w-2xl mx-auto p-6 space-y-6" noValidate>
       <h1 className="text-3xl font-bold mb-6">プロフィール編集</h1>
 
-      {/* Success message */}
       {submitSuccess && (
         <div
           className="bg-green-50 border border-green-200 text-green-800 px-4 py-3 rounded"
@@ -112,7 +111,6 @@ export default function ProfileEditForm() {
         </div>
       )}
 
-      {/* General error message */}
       {submitError && (
         <div
           className="bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded"
@@ -123,7 +121,6 @@ export default function ProfileEditForm() {
         </div>
       )}
 
-      {/* Name field */}
       <div>
         <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
           氏名 <span className="text-red-500" aria-label="required">*</span>
@@ -146,7 +143,6 @@ export default function ProfileEditForm() {
         )}
       </div>
 
-      {/* Phone number field */}
       <div>
         <label htmlFor="phoneNumber" className="block text-sm font-medium text-gray-700 mb-1">
           電話番号
@@ -168,7 +164,6 @@ export default function ProfileEditForm() {
         )}
       </div>
 
-      {/* Postal code field */}
       <div>
         <label htmlFor="postalCode" className="block text-sm font-medium text-gray-700 mb-1">
           郵便番号
@@ -191,7 +186,6 @@ export default function ProfileEditForm() {
         )}
       </div>
 
-      {/* Prefecture field */}
       <div>
         <label htmlFor="prefecture" className="block text-sm font-medium text-gray-700 mb-1">
           都道府県
@@ -213,7 +207,6 @@ export default function ProfileEditForm() {
         )}
       </div>
 
-      {/* City field */}
       <div>
         <label htmlFor="city" className="block text-sm font-medium text-gray-700 mb-1">
           市区町村
@@ -235,7 +228,6 @@ export default function ProfileEditForm() {
         )}
       </div>
 
-      {/* Street address field */}
       <div>
         <label htmlFor="streetAddress" className="block text-sm font-medium text-gray-700 mb-1">
           番地
@@ -257,7 +249,6 @@ export default function ProfileEditForm() {
         )}
       </div>
 
-      {/* Building field */}
       <div>
         <label htmlFor="building" className="block text-sm font-medium text-gray-700 mb-1">
           建物名・部屋番号
@@ -279,7 +270,6 @@ export default function ProfileEditForm() {
         )}
       </div>
 
-      {/* Submit button */}
       <div className="flex justify-end space-x-4">
         <button
           type="submit"

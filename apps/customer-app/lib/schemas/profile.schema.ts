@@ -1,25 +1,25 @@
 /**
- * @fileoverview Profile validation schemas using Zod
+ * @fileoverview Zodを使用したプロフィールバリデーションスキーマ
  * @module lib/schemas/profile.schema
  */
 
 import { z } from 'zod';
 
 /**
- * Phone number validation regex pattern
- * Allows numbers, hyphens, plus signs, parentheses, and spaces
+ * 電話番号バリデーション用正規表現パターン
+ * 数字、ハイフン、プラス記号、括弧、スペースを許可
  */
 const PHONE_REGEX = /^[0-9\-+()\s]*$/;
 
 /**
- * Postal code validation regex pattern
- * Allows numbers and hyphens
+ * 郵便番号バリデーション用正規表現パターン
+ * 数字とハイフンを許可
  */
 const POSTAL_CODE_REGEX = /^[0-9\-]*$/;
 
 /**
- * Profile update request validation schema
- * Matches backend UpdateProfileRequest validation requirements
+ * プロフィール更新リクエストバリデーションスキーマ
+ * バックエンドのUpdateProfileRequestバリデーション要件に対応
  */
 export const profileSchema = z.object({
   name: z
@@ -61,6 +61,6 @@ export const profileSchema = z.object({
 });
 
 /**
- * Type definitions derived from schema
+ * スキーマから派生した型定義
  */
 export type ProfileFormData = z.infer<typeof profileSchema>;
