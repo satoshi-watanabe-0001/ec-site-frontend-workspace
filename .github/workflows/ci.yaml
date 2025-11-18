@@ -1,0 +1,51 @@
+name: Frontend CI
+
+on:
+  pull_request:
+    branches: [master]
+    paths:
+      - 'apps/customer-app/**'
+      - '.github/workflows/**'
+  push:
+    branches: [master]
+    paths:
+      - 'apps/customer-app/**'
+
+jobs:
+  build-and-lint:
+    name: Build and Lint
+    runs-on: ubuntu-latest
+    
+    defaults:
+      run:
+        working-directory: apps/customer-app
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: apps/customer-app/package-lock.json
+      
+      - name: Install dependencies
+        run: npm ci
+      
+      - name: Run Lint
+        run: npm run lint
+      
+      - name: Build
+        env:
+          NEXT_TELEMETRY_DISABLED: 1
+          NEXT_PUBLIC_API_BASE_URL: http://localhost:8081
+        run: npm run build
+      
+      - name: Upload Build Artifacts
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-artifacts
+          path: apps/customer-app/.next/
