@@ -83,3 +83,31 @@ export interface ApiResponse<T> {
   data?: T;
   error?: ApiErrorResponse;
 }
+
+/**
+ * 在庫ステータス
+ * 商品の在庫状況を表す
+ */
+export type InventoryStatus = 'available' | 'low' | 'out_of_stock';
+
+/**
+ * 在庫アイテム
+ * 商品の在庫情報を表す
+ */
+export interface InventoryItem {
+  id: string;
+  productName: string;
+  stockLevel: number;
+  status: InventoryStatus;
+  lastUpdated?: string;
+}
+
+/**
+ * 在庫一覧レスポンス
+ * バックエンドからの在庫一覧取得レスポンス
+ */
+export interface InventoryListResponse {
+  status: string;
+  message: string;
+  data: InventoryItem[];
+}

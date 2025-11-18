@@ -5,7 +5,6 @@
 
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { getProfile, updateProfile } from '../api/profile';
-import type { ProfileFormData } from '../schemas/profile.schema';
 
 /**
  * プロフィール編集用カスタムフック
