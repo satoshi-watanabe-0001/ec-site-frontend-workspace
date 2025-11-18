@@ -35,7 +35,7 @@ jobs:
         run: npm ci
       
       - name: Run Lint
-        run: npm run lint
+        run: npx next lint --dir .
       
       - name: Build
         env:
