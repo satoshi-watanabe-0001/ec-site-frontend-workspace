@@ -42,7 +42,7 @@ interface AuthFormProps {
 export const AuthForm = ({ 
   initialMode = 'login',
   onSuccess,
-}: AuthFormProps): JSX.Element => {
+}: AuthFormProps) => {
   const [mode, setMode] = useState<AuthMode>(initialMode);
   const [apiError, setApiError] = useState<string>('');
   const router = useRouter();

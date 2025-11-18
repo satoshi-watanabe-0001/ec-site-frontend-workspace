@@ -23,7 +23,7 @@ interface QueryProviderProps {
  * @param props - Component props
  * @returns QueryClientProvider wrapper
  */
-export const QueryProvider = ({ children }: QueryProviderProps): JSX.Element => {
+export const QueryProvider = ({ children }: QueryProviderProps) => {
   const [queryClient] = useState(
     () =>
       new QueryClient({
